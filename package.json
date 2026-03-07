@@ -1,7 +1,7 @@
 {
   "name": "ratevault-mcp",
-  "version": "0.1.0",
-  "description": "MCP server for RateVault.ai — LTL carrier rate sheet extraction and comparison",
+  "version": "0.1.3",
+  "description": "LTL Rate Expert - Extract and compare freight carrier rate sheets with AI. Works with Claude Desktop, Cursor, and Claude Code.",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
@@ -18,7 +18,12 @@
     "ltl",
     "rate-sheet",
     "carrier",
-    "logistics"
+    "logistics",
+    "freight-broker",
+    "rate-sheet-extraction",
+    "accessorial-fees",
+    "fuel-surcharge",
+    "carrier-comparison"
   ],
   "author": "Karl Waldman",
   "license": "MIT",
@@ -27,6 +32,7 @@
     "url": "https://github.com/karlwaldman/ratevault-mcp"
   },
   "homepage": "https://ratevault.ai",
+  "mcpName": "io.github.karlwaldman/ratevault-mcp",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.1",
     "zod": "^3.24.0"

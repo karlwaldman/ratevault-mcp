@@ -1,0 +1,5 @@
+mcp-publisher
+src/
+tsconfig.json
+server.json
+.git

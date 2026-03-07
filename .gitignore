@@ -2,3 +2,7 @@ node_modules/
 dist/
 *.tsbuildinfo
 .env
+key.pem
+mcp-registry-auth
+mcp-publisher
+server.json

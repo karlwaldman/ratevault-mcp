@@ -1,8 +1,15 @@
-# ratevault-mcp
+# LTL Rate Expert (RateVault MCP Server)
 
 MCP server for [RateVault.ai](https://ratevault.ai) -- LTL carrier rate sheet extraction and comparison.
 
 This server provides tools to parse LTL freight rate sheet PDFs, list carriers, retrieve carrier data, and compare accessorial fees across carriers through the [Model Context Protocol](https://modelcontextprotocol.io/).
+
+## What Can It Do?
+
+- Upload a carrier PDF and get every fee extracted into structured data
+- Compare liftgate fees across XPO, Estes, ODFL, Saia, and FedEx
+- Find which carrier has the cheapest hazmat handling
+- Summarize accessorial changes between rate sheet versions
 
 ## Tools
 
@@ -78,12 +85,10 @@ export RATEVAULT_API_KEY="your-api-key-here"
 
 Once connected, you can ask your AI assistant things like:
 
-- "Parse this rate sheet PDF and show me the accessorial fees" (attach or provide path to PDF)
-- "List all available LTL carriers"
-- "Show me XPO's rate data"
-- "Compare liftgate delivery fees across all carriers"
-- "What does Estes charge for residential delivery vs ODFL?"
-- "Show me fuel surcharge tables for FedEx Freight"
+- "Which carrier in my folder has the cheapest hazmat fee for this lane?"
+- "Summarize the accessorial changes in the new FedEx 2026 sheet versus 2025."
+- "Parse this XPO rate sheet and show me any fees over $200"
+- "Compare residential delivery charges across all carriers"
 
 ## Development
 

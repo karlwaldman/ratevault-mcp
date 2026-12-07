@@ -35,7 +35,7 @@
   "mcpName": "io.github.karlwaldman/ratevault-mcp",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.1",
-    "zod": "^3.24.0"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "typescript": "^5.7.0",

@@ -1,8 +1,12 @@
 # LTL Rate Expert (RateVault MCP Server)
 
-MCP server for [RateVault.ai](https://ratevault.ai) -- LTL carrier rate sheet extraction and comparison.
+[![npm](https://img.shields.io/npm/v/ratevault-mcp)](https://www.npmjs.com/package/ratevault-mcp)
+[![license](https://img.shields.io/npm/l/ratevault-mcp)](LICENSE)
+[![CI](https://github.com/karlwaldman/ratevault-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/karlwaldman/ratevault-mcp/actions/workflows/ci.yml)
 
-This server provides tools to parse LTL freight rate sheet PDFs, list carriers, retrieve carrier data, and compare accessorial fees across carriers through the [Model Context Protocol](https://modelcontextprotocol.io/).
+MCP server for [RateVault.ai](https://ratevault.ai) — LTL carrier rate sheet extraction and cross-carrier accessorial fee comparison.
+
+This server provides tools to parse LTL freight rate sheet PDFs, list carriers, retrieve carrier data, and compare accessorial fees across carriers through the [Model Context Protocol](https://modelcontextprotocol.io/) in Claude Desktop, Cursor, Claude Code, and Gemini CLI.
 
 ## What Can It Do?
 
@@ -65,13 +69,25 @@ Add to your Cursor MCP settings (`.cursor/mcp.json`):
 ### Claude Code
 
 ```bash
-claude mcp add ratevault -- npx -y ratevault-mcp
+claude mcp add ratevault -e RATEVAULT_API_KEY=your-api-key-here -- npx -y ratevault-mcp
 ```
 
-Then set the environment variable:
+### Gemini CLI
 
-```bash
-export RATEVAULT_API_KEY="your-api-key-here"
+Add to `~/.gemini/settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "ratevault": {
+      "command": "npx",
+      "args": ["-y", "ratevault-mcp"],
+      "env": {
+        "RATEVAULT_API_KEY": "your-api-key-here"
+      }
+    }
+  }
+}
 ```
 
 ## Environment Variables

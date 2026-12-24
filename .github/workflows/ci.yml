@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Validate registry manifests
+        run: |
+          node -e '
+            const fs = require("fs");
+            const s = JSON.parse(fs.readFileSync("server.json", "utf8"));
+            if (!s.name || !s.packages?.length) throw new Error("Invalid server.json");
+            const g = JSON.parse(fs.readFileSync("glama.json", "utf8"));
+            if (!Array.isArray(g.maintainers) || !g.maintainers.length) throw new Error("Invalid glama.json");
+            console.log("Manifests valid:", s.name, s.version);
+          '

@@ -1,0 +1,22 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - ratevaultApiKey
+    properties:
+      ratevaultApiKey:
+        type: string
+        description: Your RateVault.ai API key (get one at https://ratevault.ai)
+      ratevaultApiUrl:
+        type: string
+        description: Optional API base URL override (defaults to https://api.ratevault.ai)
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "ratevault-mcp"],
+      env: {
+        RATEVAULT_API_KEY: config.ratevaultApiKey,
+        ...(config.ratevaultApiUrl ? { RATEVAULT_API_URL: config.ratevaultApiUrl } : {})
+      }
+    })
